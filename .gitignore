@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Project Outputs (Large files)
+outputs/*
+!outputs/.gitkeep
+
+# System / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local Config / Temp
+*.log
+check_db.php
+report.md
+debug_mc.py

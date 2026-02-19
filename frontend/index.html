@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroPlanX — Mission Planning Dashboard</title>
+  <meta name="description" content="Unified Mission Planning and Simulation Dashboard for Aircraft and Spacecraft operations. AeroPlanX v1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="#4a9eff" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="6" ry="18" fill="none" stroke="#4a9eff99" stroke-width="1" transform="rotate(30 20 20)"/>
+          <circle cx="20" cy="20" r="3" fill="#4a9eff"/>
+          <line x1="20" y1="2" x2="20" y2="38" stroke="#4a9eff44" stroke-width="0.8"/>
+          <line x1="2" y1="20" x2="38" y2="20" stroke="#4a9eff44" stroke-width="0.8"/>
+        </svg>
+        <span><b>AeroPlanX</b> <span class="dim">v1.0</span></span>
+      </div>
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" id="tab-overview">Overview</button>
+        <button class="tab-btn" data-tab="aircraft" role="tab" aria-selected="false" id="tab-aircraft">✈ Aircraft</button>
+        <button class="tab-btn" data-tab="spacecraft" role="tab" aria-selected="false" id="tab-spacecraft">🛰 Spacecraft</button>
+        <button class="tab-btn" data-tab="validation" role="tab" aria-selected="false" id="tab-validation">📊 Validation</button>
+      </nav>
+      <button class="launch-btn" id="btn-launch">🚀 Launch Mission</button>
+      <div class="header-status" id="global-status">
+        <span class="dot loading"></span> Loading...
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────── -->
+  <main>
+
+    <!-- OVERVIEW TAB -->
+    <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <h1 class="section-title">Mission System Status</h1>
+
+      <div class="kpi-grid" id="overview-kpis">
+        <div class="kpi-card" id="kpi-violations">
+          <div class="kpi-label">Constraint Violations</div>
+          <div class="kpi-value" id="kpi-violations-val">—</div>
+          <div class="kpi-sub">Must be 0 for valid mission</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aircraft Mission</div>
+          <div class="kpi-value" id="kpi-ac-time">—</div>
+          <div class="kpi-sub">Mission duration</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Spacecraft Mission</div>
+          <div class="kpi-value" id="kpi-sc-days">—</div>
+          <div class="kpi-sub">7-day scheduling</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Science Delivered</div>
+          <div class="kpi-value" id="kpi-science">—</div>
+          <div class="kpi-sub">Arbitrary units (AU)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MC Success Rate</div>
+          <div class="kpi-value" id="kpi-mc-rate">—</div>
+          <div class="kpi-sub">50 stochastic runs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Validation</div>
+          <div class="kpi-value" id="kpi-valid">—</div>
+          <div class="kpi-sub">Zero-violation target</div>
+        </div>
+      </div>
+
+      <div class="architecture-block">
+        <h2>Unified Architecture</h2>
+        <div class="arch-diagram">
+          <div class="arch-node input">Aircraft Waypoints<br><span class="dim">+ Wind Model</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node core">UnifiedPlanner<br><span class="mono">Planner.solve()</span></div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node output">Plan + Audit Trail<br><span class="dim">Zero Violations</span></div>
+          <div class="arch-node input" style="margin-top:10px">Spacecraft Orbit<br><span class="dim">+ Visibility Windows</span></div>
+          <div class="arch-arrow" style="margin-top:10px">→</div>
+          <div class="arch-connector"></div>
+          <div class="arch-node output" style="margin-top:10px">7-Day Schedule<br><span class="dim">Science Value</span></div>
+        </div>
+        <p class="arch-caption">One <code>UnifiedPlanner.solve()</code> loop drives both domains via injected candidate generators and constraint checkers.</p>
+      </div>
+
+      <div class="run-instruction">
+        <h2>How to Run</h2>
+        <pre><code>cd c:\xampp\htdocs\AeroPlanX
+python run.py</code></pre>
+        <p>Outputs are saved to <code>/outputs/</code>. Refresh this page after running.</p>
+      </div>
+    </section>
+
+    <!-- AIRCRAFT TAB -->
+    <section class="tab-panel" id="panel-aircraft" role="tabpanel" aria-labelledby="tab-aircraft">
+      <h1 class="section-title">✈ Aircraft Mission</h1>
+
+      <div class="metrics-table-wrap">
+        <h2>Performance Metrics</h2>
+        <table class="metrics-table" id="ac-metrics-table">
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+          <tbody id="ac-metrics-body">
+            <tr><td colspan="2" class="placeholder">Run python run.py to generate results</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="constraint-block" id="ac-constraints">
+        <h2>Constraint Audit</h2>
+        <div id="ac-constraint-status" class="constraint-status">No data</div>
+      </div>
+
+      <div class="plots-grid">
+        <div class="plot-card">
+          <h2>Trajectory Plot</h2>
+          <img id="ac-traj-img" class="output-plot" src="" alt="Aircraft Trajectory" onerror="this.style.display='none'">
+          <p class="no-plot" id="ac-traj-placeholder">Plot will appear here after running python run.py</p>
+        </div>
+        <div class="plot-card">
+          <h2>Energy Profile</h2>
+          <img id="ac-energy-img" class="output-plot" src="" alt="Energy Profile" onerror="this.style.display='none'">
+          <p class="no-plot" id="ac-energy-placeholder">Energy plot will appear after running</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACECRAFT TAB -->
+    <section class="tab-panel" id="panel-spacecraft" role="tabpanel" aria-labelledby="tab-spacecraft">
+      <h1 class="section-title">🛰 Spacecraft 7-Day Mission</h1>
+
+      <div class="metrics-table-wrap">
+        <h2>Performance Metrics</h2>
+        <table class="metrics-table" id="sc-metrics-table">
+          <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+          <tbody id="sc-metrics-body">
+            <tr><td colspan="2" class="placeholder">Run python run.py to generate results</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="science-bar-wrap" id="sc-science-bar">
+        <h2>Science Value Progress</h2>
+        <div class="science-bar-outer">
+          <div class="science-bar-inner" id="science-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="science-bar-labels">
+          <span id="science-collected-lbl">Collected: —</span>
+          <span id="science-delivered-lbl">Delivered: —</span>
+        </div>
+      </div>
+
+      <div class="plots-grid">
+        <div class="plot-card full-width">
+          <h2>7-Day Mission Timeline</h2>
+          <img id="sc-timeline-img" class="output-plot" src="" alt="Mission Timeline" onerror="this.style.display='none'">
+          <p class="no-plot" id="sc-timeline-placeholder">Timeline plot will appear after running</p>
+        </div>
+        <div class="plot-card">
+          <h2>Energy & Science</h2>
+          <img id="sc-energy-img" class="output-plot" src="" alt="Energy & Science" onerror="this.style.display='none'">
+          <p class="no-plot" id="sc-energy-placeholder">Plot will appear after running</p>
+        </div>
+        <div class="plot-card">
+          <h2>Ground Track (Day 1)</h2>
+          <img id="sc-track-img" class="output-plot" src="" alt="Ground Track" onerror="this.style.display='none'">
+          <p class="no-plot" id="sc-track-placeholder">Plot will appear after running</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALIDATION TAB -->
+    <section class="tab-panel" id="panel-validation" role="tabpanel" aria-labelledby="tab-validation">
+      <h1 class="section-title">📊 Monte-Carlo Validation</h1>
+
+      <div class="mc-summary-grid" id="mc-summary">
+        <div class="mc-kpi">
+          <span class="mc-kpi-label">Total Runs</span>
+          <span class="mc-kpi-val" id="mc-n-runs">—</span>
+        </div>
+        <div class="mc-kpi">
+          <span class="mc-kpi-label">Planner Success</span>
+          <span class="mc-kpi-val" id="mc-p-success">—</span>
+        </div>
+        <div class="mc-kpi">
+          <span class="mc-kpi-label">Greedy Success</span>
+          <span class="mc-kpi-val" id="mc-g-success">—</span>
+        </div>
+        <div class="mc-kpi">
+          <span class="mc-kpi-label">Total Violations</span>
+          <span class="mc-kpi-val" id="mc-violations">—</span>
+        </div>
+      </div>
+
+      <div class="plots-grid">
+        <div class="plot-card">
+          <h2>Comparison Boxplots</h2>
+          <img id="mc-comparison-img" class="output-plot" src="" alt="MC Comparison" onerror="this.style.display='none'">
+          <p class="no-plot" id="mc-comparison-placeholder">Run validation to see comparison plots</p>
+        </div>
+        <div class="plot-card">
+          <h2>Success Rate</h2>
+          <img id="mc-success-img" class="output-plot" src="" alt="Success Rate" onerror="this.style.display='none'">
+          <p class="no-plot" id="mc-success-placeholder">Success rate chart will appear here</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>AeroPlanX — Unified Mission Planning Framework &nbsp;|&nbsp; Graduate Aerospace Systems &nbsp;|&nbsp;
+    <a href="/AeroPlanX/backend/api.php?action=summary" target="_blank">API</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
